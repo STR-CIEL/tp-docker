@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  node-red:
+    image: nodered/node-red
+    container_name: mon-node-red
+    restart: unless-stopped
+    ports:
+      - "1880:1880"
+    user: "0"
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=Europe/Paris  
+
+volumes:
+  node_red_data:
